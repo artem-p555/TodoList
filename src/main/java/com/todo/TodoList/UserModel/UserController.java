@@ -1,12 +1,11 @@
 package com.todo.TodoList.UserModel;
 
+import com.todo.TodoList.TodoModel.Todo;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
+import java.util.List;
 
 @RestController
 public class UserController {
@@ -26,5 +25,10 @@ public class UserController {
     @PutMapping("/user/changePassword")
     public User change(@RequestBody User user){
         return userService.changePass(user);
+    }
+
+    @GetMapping("/user/getTodos")
+    public List<Todo> getTodos(User user){
+        return userService.getAllT(user);
     }
 }

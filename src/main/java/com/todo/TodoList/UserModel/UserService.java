@@ -1,4 +1,5 @@
 package com.todo.TodoList.UserModel;
+import com.todo.TodoList.TodoModel.Todo;
 import jakarta.transaction.Transactional;
 import org.mindrot.jbcrypt.BCrypt;
 
@@ -6,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 
@@ -30,6 +32,7 @@ public class UserService {
         return BCrypt.checkpw(password, hashedPassword);
     }
 
+    //fixed
     public ArrayList<User> checkUser(User user){
         ArrayList<User> listOfUsers = (ArrayList<User>) userRepository.findAll();
         ArrayList<User> verifiedUser = new ArrayList<>();
@@ -48,6 +51,10 @@ public class UserService {
         int id = user.getId();
         userRepository.updatePassword(id, hashedPass);
         return user;
+    }
+
+    public List<Todo> getAllT(User user){
+        return user.getTodos();
     }
 
 
